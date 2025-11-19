@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <h1 class="mb-4">{{ 'Search results for "' + query + '"' if query is defined and query else 'Blog' }}</h1>
+
+  <div class="row">
+    {% for p in posts %}
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        {% if p.image %}
+          <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" class="card-img-top" style="max-height:240px; object-fit:cover">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ p.title }}</h5>
+          <p class="card-text text-muted small">By {{ p.author }} — {{ p.date }}</p>
+          <p class="card-text">{{ p.summary }}</p>
+          <a href="{{ url_for('post_view', post_id=p.id) }}" class="btn btn-primary btn-sm">Read</a>
+          {% if session.get('user') == p.author %}
+            <a href="{{ url_for('edit_post', post_id=p.id) }}" class="btn btn-outline-secondary btn-sm ms-1">Edit</a>
+            <form method="post" action="{{ url_for('delete_post', post_id=p.id) }}" style="display:inline-block" onsubmit="return confirm('Delete this post?');">
+              <button class="btn btn-danger btn-sm ms-1">Delete</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <div class="col-12"><div class="alert alert-warning">No posts found.</div></div>
+    {% endfor %}
+  </div>
+
+{% endblock %}

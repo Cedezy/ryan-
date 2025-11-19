@@ -1,0 +1,34 @@
+:root{
+  --bg: #f8f9fa;
+  --text: #212529;
+  --muted: #6c757d;
+  --card-bg: #fff;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+.hero {
+  background-image: url('../static/images/hero.svg');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+.card-footer { font-size: 0.9rem; }
+
+/* Dark mode */
+.dark-mode{
+  --bg: #121214;
+  --text: #e9ecef;
+  --muted: #adb5bd;
+  --card-bg: #1e1e1e;
+  background: var(--bg);
+}
+.dark-mode .card { background: var(--card-bg); color: var(--text); }
+.dark-mode .navbar, .dark-mode .bg-light { background-color: #1b1b1d !important; }
+.dark-mode .btn-outline-light { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+/* small responsive tweaks */
+@media (max-width: 576px) {
+  .hero { padding: 2rem 1rem; }
+}
